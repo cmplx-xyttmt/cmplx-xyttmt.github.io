@@ -41,8 +41,7 @@ Install tectonic once:
 brew install tectonic
 ```
 
-The site serves the general version, `resume-general.tex`. (`resume.tex` is an
-older version, kept for reference.) Edit it, then compile and copy
+The site serves the general version, `resume-general.tex`. Edit it, then compile and copy
 the PDF to where the site serves it from:
 
 ```sh
@@ -56,5 +55,5 @@ need to copy anything into `public/`.
 
 Notes:
 - First run downloads LaTeX packages on demand (one-time, cached afterward).
-- `resume.tex` uses `\usepackage{hyperref}` with no explicit driver so it compiles
+- `resume-general.tex` uses `\usepackage{hyperref}` with no explicit driver so it compiles
   under tectonic's XeTeX engine (an explicit `[pdftex]` driver fails there).
