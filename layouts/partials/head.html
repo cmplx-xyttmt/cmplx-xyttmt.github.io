@@ -10,7 +10,7 @@
   />
 
   <!-- Title -->
-  <title>{{ if not .IsHome }}{{ .Title }} - {{ end }}{{ site.Title }}</title>
+  <title>{{ if .IsHome }}{{ site.Params.fullName | default site.Title }} · {{ site.Title }}{{ else }}{{ .Title }} - {{ site.Title }}{{ end }}</title>
 
   <!-- Meta -->
   <meta name="theme-color" />
@@ -19,7 +19,7 @@
   {{ $site_author := or site.Author.name site.Params.name site.Title }}
   <!---->
   {{ if eq .Kind "page" }}
-  <meta name="description" content="{{ .Summary }}" />
+  <meta name="description" content="{{ or .Description (.Summary | plainify | htmlUnescape) }}" />
   <meta name="author" content="{{ or .Params.author $site_author }}" />
   {{ else }}
   <!---->

@@ -13,7 +13,9 @@ theme = 'paper'
     avatar = "https://avatars.githubusercontent.com/u/26762336?s=400&u=897a77ff678657345a82d196b192f2fd8fcaca06&v=4"
     name = "Hello, I'm Isaac Owomugisha"
     fullName = "Isaac Owomugisha"
-    bio = "Software engineer and perpetual learner. I like digging into CS and math for fun: algorithms, distributed systems, graphics, performance engineering, and AI. This site is where I explore and write about what I learn."
+    bio = "I'm a software engineer in Kampala. At work I build backend systems and AI agents in Python. On my own time I build learning tools and write posts with interactive widgets. The work I care most about is AI for education, and the systems and infrastructure that AI runs on."
+    # The meta description, also used for link previews (Open Graph, Twitter cards).
+    description = "Isaac Owomugisha is a software engineer in Kampala who builds backend systems, AI agents and learning tools, and writes interactive posts about algorithms and cryptography."
     math = true
 
     # Notebook redesign: code is highlighted at build time by Chroma with CSS
@@ -21,6 +23,25 @@ theme = 'paper'
     disableHLJS = true
     # Posts that embed one of these shortcodes get an "interactive" marker.
     interactiveShortcodes = ['atcoder-device', 'bytes-vs-strings', 'ecb-penguin', 'monotonic-deque', 'threat-models', 'vigenere-keysize']
+
+    # The projects shown at the top of the home page, in order. Keep these
+    # tables at the end of [params]: plain keys after them would land inside
+    # the last table.
+    [[params.featured]]
+        name = "acu-primer"
+        url = "https://acu-primer.cmplxxyttmt.workers.dev"
+        desc = "A lesson player and the tool that writes its lessons. A wrong answer gets a hint aimed at that mistake, and a simpler question first."
+        meta = "live demo · TypeScript, Svelte, Cloudflare Workers"
+    [[params.featured]]
+        name = "job-agent"
+        url = "https://github.com/cmplx-xyttmt/job-agent"
+        desc = "A hackathon project: an agent on a Fly.io Sprite that reads job boards, scores each posting against a profile, and quotes the posting for every score."
+        meta = "Fly.io Hacksgiving 2026 · Python, Claude Code"
+    [[params.featured]]
+        name = "Heuristic guide"
+        url = "https://github.com/cmplx-xyttmt/heuristic-guide"
+        desc = "A ten-level course for heuristic optimisation contests. Each level ends in a grader that passes a solver only if its gain beats the noise."
+        meta = "course · standard-library Python"
 
 [menu]
     [[menu.main]]
@@ -38,11 +59,6 @@ theme = 'paper'
         name = "Resumé"
         url = "/resume/"
         weight = 10
-#    [[menu.main]]
-#        identifier = "algorithms"
-#        name = "Algo Log"
-#        url = "/algorithms/"
-#        weight = 10
 
 [markup.highlight]
     noClasses = false

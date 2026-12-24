@@ -1,0 +1,211 @@
+%-------------------------
+% Resume in Latex
+% Author : Sourabh Bajaj
+% Website: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.375in}
+\addtolength{\evensidemargin}{-0.375in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+% General version, Dec 24 2026: experience first.
+
+\begin{document}
+
+%----------HEADING-----------------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Large Isaac Owomugisha} & Personal Site : \href{https://cmplx-xyttmt.github.io/}{https://cmplx-xyttmt.github.io/}\\
+  \href{https://github.com/cmplx-xyttmt}{https://github.com/cmplx-xyttmt} & Email : \href{mailto:archimedesisaac@gmail.com}{archimedesisaac@gmail.com}\\
+\end{tabular*}
+
+%-----------SUMMARY-----------------
+\vspace{2pt}
+{\small Software engineer since 2018, working mostly in Python. At Tunga I build Django backends and AI agents that run in production; before that I deployed machine-learning models and led a team at Sunbird AI. On my own time I build learning tools. IMO 2015 (Uganda); Codeforces max rating 1661.}
+% TODO(Isaac): no years-of-backend figure is stated. Andela (2018 to 2020) was Android work, so the count depends on what you call backend.
+
+%-----------EXPERIENCE-----------------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Tunga}{Kampala, Uganda}
+  {Backend Software Engineer}{Nov 2023 - Present}
+  \resumeItemListStart
+    \resumeItem{AI talent matching and outreach agent}
+      {Led development of a multi-stage pipeline that classifies companies, matches developers to open roles with \textbf{RAG} over a vector database, and runs email and LinkedIn outreach with follow-ups triggered by engagement. Cut LLM costs \textbf{$\sim$90\%} with a mix of hosted and local models, cached classifications and hard pre-filters. Exposed a \textbf{Model Context Protocol (MCP)} server with live pipeline analytics. Runs on Kubernetes with Celery/Redis, with Sentry, health probes and an audit trail.}
+    \resumeItem{B2B lead identification}
+      {Designed a lead-scoring engine that scores companies on buying-intent signals. Its rules, weights and thresholds are stored in the database, so tuning needs no code change, and the same engine serves \textbf{three business verticals}. An LLM classifies job descriptions and writes a short reason for each lead, with a rule-based fallback when the LLM is unavailable. Processes \textbf{500+ companies per batch} and tracks score changes across runs.}
+    \resumeItem{Coding agents in daily work}
+      {Build and review with \textbf{Claude Code} (project skills, MCP connectors) and Codex. Review teammates' merge requests against written step-by-step test checklists.}
+    \resumeItem{Tunga Desk}
+      {Built an Electron prototype that runs Claude Code or Codex headless over the team's shared AI kit (skills, team agents, a daily decision log), as part of Tunga's AI-first initiative.}
+    \resumeItem{Tunga Works platform}
+      {Built features across the platform where developers, clients and staff run their engagements: invoicing (partial and multi-developer invoices, credit notes, accounting sync), payouts, a timesheets redesign, and onboarding with an AI resume parser. Ran a performance audit and sped up slow endpoints (N+1 queries, lighter serializers for search).}
+  \resumeItemListEnd
+
+    \resumeSubheading
+      {Sunbird AI}{Kampala, Uganda}
+      {Software Engineer and Team Lead}{May 2020 - Oct 2023}
+      \resumeItemListStart
+        \resumeItem{Leadership}
+          {Led and mentored a team of developers and interns that took ML models to production and ran the MLOps workflows.}
+        \resumeItem{Model deployment and API}
+          {Deployed the language translation models to an Amazon SageMaker endpoint, then led the migration to GCP Vertex AI. Built and led the Sunbird AI API (translation, speech recognition and text-to-speech in Ugandan languages), used by Ugandan companies in their apps and in the IndabaX language technology hackathon.}
+        \resumeItem{Translation frontend}
+          {Rewrote the Ugandan languages translation app from vanilla JavaScript to React, which made new features faster to build.}
+        \resumeItem{Noise monitoring}
+          {Built the back end and front end of the environmental noise monitoring system in Kampala and Entebbe, then moved its core from a self-hosted setup to AWS IoT. The Mayor of Entebbe uses it to monitor and reduce noise in the city.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Andela}{Kampala, Uganda}
+      {Software Engineer}{Aug. 2018 -- Apr. 2020}
+      \resumeItemListStart
+        \resumeItem{Android development}
+          {Built offline features for Converge (an internal meeting-room app) and instrumented tests that simulate going offline, using Test Butler. Mentored apprentice developers through tasks and code reviews.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Makerere University Data Science and Artificial Intelligence Lab}{Kampala, Uganda}
+      {Software Engineer Intern}{Jun. 2017 -- Sept. 2017}
+      \resumeItemListStart
+        \resumeItem{Android development}
+          {Built photo annotation in the White-Fly count app, so farmers could mark white-fly infested cassava leaves.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------------
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeSubItem{\href{https://github.com/cmplx-xyttmt/job-agent}{job-agent}}
+      {Agent on a Fly.io Sprite that scans job boards and scores postings (Fly.io Hacksgiving, Nov 2026)}
+      \resumeItemListStart
+        \resumeItem{Headless Claude Code with three skills, built in one week with Claude Code}
+          {Reads 18 job boards and the Hacker News hiring thread, and scores each posting against a profile skill by skill, with a quote from the posting required for every score. First run: 340 jobs fetched, 320 skipped on title, 18 kept, about 4 minutes of scoring. The agent runs with every permission, so its API key is held by a gateway and never stored on the machine. Results go to a Cloudflare Worker and an Android app. Standard-library Python.}
+      \resumeItemListEnd
+    \resumeSubItem{\href{https://acu-primer.cmplxxyttmt.workers.dev}{acu-primer}}
+      {Graded lesson player and authoring tool (work in progress; live demo linked)}
+      \resumeItemListStart
+        \resumeItem{Each check is graded against a rubric of anticipated wrong answers}
+          {Each planned wrong answer is tied to a misconception and has its own hint or simpler question. Lessons are drafted from textbook pages by a \textbf{Claude Code skill} and must pass the app's schema and consistency checks before import, and a person signs a lesson off before students see it. TypeScript, Svelte 5, Cloudflare Workers + D1. Built with Claude Code.}
+      \resumeItemListEnd
+    \resumeSubItem{\href{https://github.com/cmplx-xyttmt/heuristic-guide}{Heuristic guide}}
+      {Ten-level course for heuristic optimization contests (AtCoder AHC, CodinGame, ICPC Challenge)}
+      \resumeItemListStart
+        \resumeItem{Each level ends in an automatic grader}
+          {\texttt{python -m lab.check L2 solver.py} re-runs a baseline on the same seeds and time limit, and passes the solver only if it clears a threshold calibrated against a reference solution \emph{and} the paired difference beats its own noise ($|t| > 2$). Four problem types (TSP, scheduling, packing, tiles), a race harness and a parameter sweep tool; thresholds calibrated for levels 0 to 3 so far. Standard-library Python.}
+      \resumeItemListEnd
+    \resumeSubItem{\href{https://github.com/cmplx-xyttmt/acu-gemma}{AcuGemma}}
+      {On-device AI tutoring app}
+      \resumeItemListStart
+        \resumeItem{Offline tutor for primary school students}
+        {Runs the Gemma 3n 2B model on an Android phone through MediaPipe, so it works fully offline. A prompting system guides each lesson, evaluates the student's answers and gives feedback in context.}
+      \resumeItemListEnd
+    \resumeSubItem{\href{https://github.com/cmplx-xyttmt/uganda-coffee-traceability}{Uganda Coffee Traceability Dashboard}}
+      {Geospatial verification tool}
+      \resumeItemListStart
+        \resumeItem{Checks a GPS point against about 97,000 coffee polygons from a 2020 satellite baseline}
+        {Polygons vectorised in Google Earth Engine from a 10m-resolution coffee probability map, a GeoDjango and PostGIS backend, a GraphQL point-in-polygon query, and a React-Leaflet map that loads plots one district at a time.}
+      \resumeItemListEnd
+    \resumeSubItem{Writing}
+      {\href{https://cmplx-xyttmt.github.io/posts/7_monotonic_deque/}{Monotonic deques and stacks, Part 1} (Oct 2026, with an interactive algorithm stepper) and \href{https://cmplx-xyttmt.github.io/posts/6_cryptopals_ai_tutor/}{Learning cryptography with an AI guide: Cryptopals Set 1} (Aug 2026, Claude Code as critic and tutor)}
+  \resumeSubHeadingListEnd
+
+%-----------COMPETITIONS-----------------
+\section{Competitions}
+  \resumeSubHeadingListStart
+    \resumeSubItem{International Mathematical Olympiad (IMO) 2015, Chiang Mai, Thailand}
+      {Represented \textbf{Uganda} on the national team.}
+      % TODO(Isaac): add an award (honourable mention, medal) if you got one; leave as is if not.
+    \resumeSubItem{ICPC 2026 Online Challenge 1, powered by Huawei (Codeforces, Aug 2026)}
+      {Final rank \textbf{1,173 of 4,428} after system tests (13,593.7 points; 338th on the provisional pretest standings). Interactive scheduling for edge-cloud LLM inference. Wrote a C++ solver, plus a local interactor and scorer that matched the judge's worked example on the first run, seeded test generators and rehearsal suites, built with Claude Code as coding partner.}
+    \resumeSubItem{CodinGame Summer Challenge 2026 (Sep 2026)}
+      {\textbf{Silver league, 124 of 628} in Silver. Python bot iterated over versions against the official referee run locally.}
+    \resumeSubItem{Competitive programming}
+      {\href{https://codeforces.com/profile/cmplx-xyttmt}{Codeforces} (max rating 1661), \href{https://atcoder.jp/users/cmplxXyttmt}{AtCoder} (max rating 1256) and Project Euler; solutions and algorithm library in \href{https://github.com/cmplx-xyttmt/competitive-programming}{competitive-programming}.}
+      % TODO(Isaac): Midnight Code Cup 2026 result, if you want it listed (~/Projects/midnight-code-cup has work, no result).
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Makerere University}{Kampala, Uganda}
+      {Bachelor of Science in Computer Science}{Aug. 2015 - Apr. 2018}
+    \item \small{\textbf{Coursera}: \href{https://www.coursera.org/account/accomplishments/specialization/WZ4GBDD2XK6G}{Machine Learning Specialization}, \href{https://www.coursera.org/account/accomplishments/specialization/LWLVJGJHGMES}{Mathematics for Machine Learning}, \href{https://www.credly.com/badges/5c1873aa-4f91-407a-8acc-49829db0c712}{Deep Learning Specialization}}
+  \resumeSubHeadingListEnd
+
+%--------PROGRAMMING SKILLS------------
+\section{Skills}
+ \resumeSubHeadingListStart
+   \item \small{\textbf{Languages}: Python, TypeScript/JavaScript, C++, Kotlin}
+   \item \small{\textbf{AI tools}: Claude Code (skills, MCP servers), Codex, OpenAI API, Ollama, Pinecone, Gemma via MediaPipe}
+   \item \small{\textbf{Technologies}: Django, FastAPI, React, Svelte, PostgreSQL, Celery/Redis, Kubernetes, Cloudflare Workers + D1, AWS, GCP}
+ \resumeSubHeadingListEnd
+
+%-------------------------------------------
+\end{document}

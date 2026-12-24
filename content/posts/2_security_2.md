@@ -4,6 +4,7 @@ title: "Security 2 (ABC 407 C)"
 description: "My solution approach to a cool atcoder problem about a unique pass-code device with 2 distinct operations. The solution is complemented by an interactive visualization that brings the device and its mechanics to life."
 date: 2025-06-15
 draft: false
+aliases: ["/posts/atcoder-device-problem/"]
 tags: ["algorithms", "visualization", "atcoder"]
 ---
 

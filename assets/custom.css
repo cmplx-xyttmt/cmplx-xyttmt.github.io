@@ -413,6 +413,39 @@ a {
   border-color: var(--ink);
   color: var(--page);
 }
+/* Home: the selected projects above the posts, and the two section labels */
+.nb-section-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.nb-featured-projects {
+  margin: 0 0 48px;
+}
+.nb-row.nb-row--project {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nb-more {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+}
+.nb-more a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nb-more a:hover {
+  color: var(--accent);
+}
 .nb-year {
   margin: 36px 0 8px;
   font-family: var(--font-mono);

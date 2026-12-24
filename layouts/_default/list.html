@@ -15,6 +15,25 @@
 {{ end }}
 
 {{ if .IsHome }}
+{{/* Selected projects (params.featured in hugo.toml), above the posts. */}}
+{{ with site.Params.featured }}
+<section class="nb-featured-projects" aria-labelledby="nb-projects-label">
+  <h2 class="nb-section-label" id="nb-projects-label"><span class="nb-sq nb-sq--s" aria-hidden="true"></span>Projects</h2>
+  <ul class="nb-rows">
+    {{ range . }}
+    <li class="nb-row nb-row--project">
+      <div class="nb-row__body">
+        <a class="nb-row__title" href="{{ .url }}">{{ .name }}</a>
+        <span class="nb-row__desc">{{ .desc }}</span>
+        {{ with .meta }}<span class="nb-row__meta"><span>{{ . }}</span></span>{{ end }}
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+  <p class="nb-more"><a href="{{ `projects/` | relURL }}">All projects →</a></p>
+</section>
+<h2 class="nb-section-label" id="nb-posts-label"><span class="nb-sq nb-sq--s" aria-hidden="true"></span>Posts</h2>
+{{ end }}
 {{/* Topics: tags used by at least two posts, most used first. */}}
 <nav class="nb-topics" aria-label="Filter posts by topic" data-topics>
   <a href="{{ `` | relURL }}" data-topic="" aria-pressed="true">all</a>

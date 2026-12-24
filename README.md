@@ -41,14 +41,18 @@ Install tectonic once:
 brew install tectonic
 ```
 
-Edit `resume.tex`, then compile and copy the PDF into the two locations the site serves:
+The site serves the general version, `resume-general.tex`. (`resume.tex` is an
+older version, kept for reference.) Edit it, then compile and copy
+the PDF to where the site serves it from:
 
 ```sh
-tectonic resume.tex
-cp resume.pdf static/docs/Isaac_Owomugisha_Resume.pdf
-cp resume.pdf public/docs/Isaac_Owomugisha_Resume.pdf
-rm resume.pdf   # optional: the root PDF is just a build artifact
+tectonic resume-general.tex
+cp resume-general.pdf static/docs/Isaac_Owomugisha_Resume.pdf
+rm resume-general.pdf   # the root PDF is a build artifact
 ```
+
+The deploy workflow deletes the committed `public/` folder and rebuilds it, so there is no
+need to copy anything into `public/`.
 
 Notes:
 - First run downloads LaTeX packages on demand (one-time, cached afterward).

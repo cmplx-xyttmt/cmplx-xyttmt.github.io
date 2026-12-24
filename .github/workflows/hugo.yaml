@@ -48,6 +48,12 @@ jobs:
         uses: actions/configure-pages@v4
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
+      # public/ is committed to this repo, and Hugo writes into it without
+      # removing what is already there. Without this step, pages that no
+      # longer have a source file (old sample posts, a draft's earlier build)
+      # are deployed again on every push.
+      - name: Remove the committed build output
+        run: rm -rf public
       - name: Build with Hugo
         env:
           # For maximum backward compatibility with Hugo modules
